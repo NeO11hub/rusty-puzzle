@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="titulo_pagina">Menú principal</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="tema.css">
+<link rel="stylesheet" href="launcher.css">
+</head>
+<body>
+<main class="pantalla launcher">
+  <header class="launcher-cabecera">
+    <h1 class="titulo-pantalla" data-i18n="titulo"></h1>
+    <p class="subtitulo" data-i18n="subtitulo"></p>
+  </header>
+
+  <nav data-i18n-aria-label="navegacion">
+    <ul class="juegos">
+      <li class="juego">
+        <span class="insignia" data-i18n="insignia_1"></span>
+        <div class="icono" aria-hidden="true">🧩</div>
+        <h2 data-i18n="nombre_1"></h2>
+        <p data-i18n="descripcion_1"></p>
+        <a class="btn-grande" href="../../juegos/crucigramas/interfaz/" data-i18n="abrir_1" data-i18n-aria-label="abrir_etiqueta_1"></a>
+      </li>
+      <li class="juego">
+        <span class="insignia" data-i18n="insignia_2"></span>
+        <div class="icono" aria-hidden="true">🔍</div>
+        <h2 data-i18n="nombre_2"></h2>
+        <p data-i18n="descripcion_2"></p>
+        <a class="btn-grande" href="../../juegos/diferencias/juego/" data-i18n="abrir_2" data-i18n-aria-label="abrir_etiqueta_2"></a>
+      </li>
+      <li class="juego">
+        <span class="insignia" data-i18n="insignia_3"></span>
+        <div class="icono" aria-hidden="true">🔤</div>
+        <h2 data-i18n="nombre_3"></h2>
+        <p data-i18n="descripcion_3"></p>
+        <a class="btn-grande" href="../../juegos/sopa-de-letras/" data-i18n="abrir_3" data-i18n-aria-label="abrir_etiqueta_3"></a>
+      </li>
+    </ul>
+  </nav>
+  <noscript><p class="subtitulo" data-i18n="sin_scripts">Esta aplicación necesita JavaScript para funcionar.</p></noscript>
+</main>
+<script src="../../idiomas/es/launcher.js"></script>
+<script src="../../idiomas/aplicar.js"></script>
+<script src="launcher.js"></script>
+</body>
+</html>

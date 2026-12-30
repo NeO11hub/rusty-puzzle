@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="titulo_pagina">Sopa de letras</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../launcher/web/tema.css">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="pantalla">
+  <header class="panel cabecera">
+    <div class="titulo-juego" data-i18n="titulo"></div>
+    <div class="contadores">
+      <div class="contador verde">
+        <span class="contador-etiqueta" data-i18n="etiqueta_palabras"></span>
+        <span id="contador-palabras">0/0</span>
+      </div>
+      <div class="contador">
+        <span class="contador-etiqueta" data-i18n="etiqueta_tiempo"></span>
+        <span id="contador-tiempo">0:00</span>
+      </div>
+    </div>
+    <a class="btn-ctl" href="../../launcher/web/" data-i18n="menu_principal" data-i18n-aria-label="menu_principal_etiqueta"></a>
+  </header>
+
+  <main id="main" role="main" class="zona">
+    <section class="tablero">
+      <p class="instrucciones" data-i18n="instrucciones"></p>
+      <div id="puzzle" role="group" data-i18n-aria-label="rejilla_etiqueta"></div>
+    </section>
+
+    <aside class="panel lateral">
+      <h2 data-i18n="palabras_titulo"></h2>
+      <ul id="words">
+        <li><button id="add-word" class="btn-ctl" type="button" data-i18n="agregar_palabra"></button></li>
+      </ul>
+    </aside>
+  </main>
+
+  <footer class="controles">
+    <div class="fila-botones">
+      <label for="tema" class="etiqueta-tema" data-i18n="tema_etiqueta"></label>
+      <select id="tema"></select>
+      <button id="nueva-sopa" class="btn-ctl" type="button" data-i18n="nueva"></button>
+      <button id="solve" class="btn-ctl" type="button" data-i18n="resolver"></button>
+    </div>
+    <details class="panel opciones">
+      <summary data-i18n="opciones_titulo"></summary>
+      <fieldset id="controls">
+        <label for="allowed-missing-words"><span data-i18n="faltantes_permitidas"></span>
+          <input id="allowed-missing-words" type="number" min="0" max="5" step="1" value="0">
+        </label>
+        <label for="max-grid-growth"><span data-i18n="crecimiento_maximo"></span>
+          <input id="max-grid-growth" type="number" min="0" max="5" step="1" value="3">
+        </label>
+        <label for="extra-letters"><span data-i18n="letras_extra"></span>
+          <select id="extra-letters">
+            <option value="secret-word" data-i18n="opcion_secreta"></option>
+            <option value="none" data-i18n="opcion_ninguna"></option>
+            <option value="secret-word-plus-blanks" data-i18n="opcion_secreta_huecos"></option>
+            <option value="random" selected data-i18n="opcion_aleatorias"></option>
+          </select>
+        </label>
+        <label for="secret-word"><span data-i18n="palabra_secreta"></span>
+          <input id="secret-word" disabled>
+        </label>
+        <button id="create-grid" class="btn-ctl" type="button" data-i18n="crear_sopa"></button>
+      </fieldset>
+    </details>
+  </footer>
+</div>
+
+<div id="modal" class="fondo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="modal" id="modal-contenido"></div>
+</div>
+<div id="aviso" class="aviso" hidden role="status" aria-live="polite"></div>
+<p id="result-message" class="solo-lectores" role="status" aria-live="polite"></p>
+
+<script src="vendor/jquery.min.js"></script>
+<script src="../../idiomas/es/sopa-de-letras.js"></script>
+<script src="../../datos/es/sopa-de-letras.js"></script>
+<script src="../../idiomas/aplicar.js"></script>
+<script src="wordfind.js"></script>
+<script src="wordfindgame.js"></script>
+<script src="sopa.js"></script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+/* Sopa de letras: la interfaz usa el tema compartido (launcher/web/tema.css).
+   Las clases .puzzleSquare, .selected, .found, .solved, .complete y .wordFound
+   las usa wordfindgame.js, así que conservan su nombre. */
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contadores {
+  display: flex;
+  gap: 12px;
+}
+
+.contador {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 118px;
+  padding: 4px 18px 6px;
+  border-radius: 12px;
+  border: 3px solid var(--borde);
+  background: #0d1330;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.contador.verde {
+  background: var(--verde-oscuro);
+  border-color: var(--verde);
+  color: #bbf7d0;
+}
+
+.contador-etiqueta {
+  font-size: 13px;
+  letter-spacing: 2px;
+  opacity: 0.9;
+}
+
+.zona {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tablero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.instrucciones {
+  max-width: 640px;
+  text-align: center;
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+#puzzle {
+  display: inline-block;
+  padding: 10px;
+  background: #0d1330;
+  border: 4px solid var(--borde);
+  border-radius: 14px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+#puzzle > div {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 3px;
+}
+
+.puzzleSquare {
+  width: clamp(28px, 6.4vw, 52px);
+  height: clamp(28px, 6.4vw, 52px);
+  font: 900 clamp(16px, 3.6vw, 28px) "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  color: #141b33;
+  background: #f4f6ff;
+  border: 2px solid #1a2344;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#puzzle .selected {
+  background: var(--acento);
+}
+
+#puzzle .found {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+#puzzle .solved {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+#puzzle .complete {
+  background: var(--verde);
+  color: #052e16;
+}
+
+.lateral {
+  min-width: 240px;
+}
+
+.lateral h2 {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: var(--acento);
+  margin-bottom: 8px;
+}
+
+#words {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#words input.word {
+  width: 100%;
+  font: 800 18px "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  text-transform: uppercase;
+  color: var(--texto);
+  background: #0d1330;
+  border: 2px solid var(--borde);
+  border-radius: 10px;
+  padding: 6px 12px;
+}
+
+.wordFound {
+  text-decoration: line-through;
+  color: var(--texto-tenue) !important;
+  border-color: var(--verde) !important;
+}
+
+.controles {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.etiqueta-tema {
+  font-weight: 800;
+  color: var(--texto-suave);
+}
+
+select,
+#controls input {
+  font: 700 16px "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: var(--texto);
+  background: #0d1330;
+  border: 2px solid var(--borde-claro);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+.opciones summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: var(--texto-suave);
+}
+
+#controls {
+  border: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-end;
+  margin-top: 10px;
+}
+
+#controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-weight: 700;
+  color: var(--texto-suave);
+}
+
+#controls input[type="number"] {
+  width: 5rem;
+}
+
+#secret-word {
+  text-transform: uppercase;
+}

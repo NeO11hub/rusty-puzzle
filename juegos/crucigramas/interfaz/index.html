@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="titulo_pagina">Crucigramas</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../launcher/web/tema.css">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div class="pantalla" id="app">
+  <header class="panel cabecera">
+    <div class="cabecera-izq">
+      <div class="titulo-juego" data-i18n="titulo"></div>
+      <div id="nombre-plantilla" class="nombre-plantilla"></div>
+    </div>
+    <div class="contadores">
+      <div class="contador verde">
+        <span class="contador-etiqueta" data-i18n="etiqueta_casillas"></span>
+        <span id="contador-casillas">0/0</span>
+      </div>
+      <div class="contador">
+        <span class="contador-etiqueta" data-i18n="etiqueta_tiempo"></span>
+        <span id="contador-tiempo">0:00</span>
+      </div>
+    </div>
+    <a class="btn-ctl" href="../../../launcher/web/" data-i18n="menu_principal" data-i18n-aria-label="menu_principal_etiqueta"></a>
+  </header>
+
+  <main class="zona" id="zona-juego">
+    <section class="tablero">
+      <p id="pista-actual" class="pista-actual" aria-live="polite" data-i18n="pista_vacia"></p>
+      <div id="rejilla" class="rejilla" role="grid" data-i18n-aria-label="rejilla_etiqueta"></div>
+      <form id="formulario-respuesta" class="formulario-respuesta" autocomplete="off">
+        <label for="entrada-respuesta" data-i18n="entrada_etiqueta"></label>
+        <div class="fila-botones">
+          <input id="entrada-respuesta" type="text" spellcheck="false" autocapitalize="off" data-i18n-placeholder="entrada_marcador">
+          <button type="submit" class="btn-ctl" data-i18n="poner_respuesta"></button>
+        </div>
+      </form>
+    </section>
+
+    <aside class="pistas" data-i18n-aria-label="pistas_etiqueta">
+      <section class="panel">
+        <h2 data-i18n="horizontales"></h2>
+        <ol id="lista-horizontales" class="lista-pistas"></ol>
+      </section>
+      <section class="panel">
+        <h2 data-i18n="verticales"></h2>
+        <ol id="lista-verticales" class="lista-pistas"></ol>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="controles">
+    <div class="fila-botones">
+      <button id="btn-comprobar" class="btn-ctl" type="button" data-i18n="comprobar"></button>
+      <button id="btn-revelar" class="btn-ctl" type="button" data-i18n="revelar"></button>
+      <button id="btn-reiniciar" class="btn-ctl" type="button" data-i18n="reiniciar"></button>
+      <button id="btn-nuevo" class="btn-ctl" type="button" data-i18n="nuevo"></button>
+      <span class="teclas" data-i18n="teclas"></span>
+    </div>
+  </footer>
+</div>
+
+<div id="modal" class="fondo-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="modal" id="modal-contenido"></div>
+</div>
+<div id="aviso" class="aviso" hidden role="status" aria-live="polite"></div>
+
+<script src="../../../idiomas/es/crucigramas.js"></script>
+<script src="../../../idiomas/aplicar.js"></script>
+<script src="crucigrama.js"></script>
+</body>
+</html>

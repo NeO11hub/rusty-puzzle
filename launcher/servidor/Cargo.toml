@@ -1,0 +1,13 @@
+[package]
+name = "servidor"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Servidor único de la aplicación: sirve el launcher y los tres juegos, y genera crucigramas con ingrid_core"
+
+[dependencies]
+ingrid_core = { path = "../../juegos/crucigramas/motor" }
+
+[[bin]]
+name = "servidor"
+path = "src/main.rs"

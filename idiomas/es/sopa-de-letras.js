@@ -1,0 +1,50 @@
+window.TEXTOS = window.TEXTOS || {};
+window.TEXTOS.sopaDeLetras = {
+  titulo_pagina: "Sopa de letras · Juegos en español",
+  titulo: "SOPA DE LETRAS",
+  menu_principal: "🏠 Menú principal",
+  menu_principal_etiqueta: "Volver al menú principal",
+
+  etiqueta_palabras: "PALABRAS",
+  etiqueta_tiempo: "TIEMPO",
+  instrucciones: "Arrastra el ratón o el dedo sobre las letras, en línea recta y en cualquier dirección, para marcar una palabra de la lista.",
+  rejilla_etiqueta: "Rejilla de la sopa de letras",
+  casilla_etiqueta: "Letra {letra}, fila {fila}, columna {columna}",
+  palabras_titulo: "Palabras por encontrar",
+  palabra_etiqueta: "Palabra {n}",
+
+  tema_etiqueta: "Tema:",
+  tema_especiales: "Letras especiales (ñ, tildes y ü)",
+  tema_animales: "Animales",
+  tema_comida: "Comida",
+  tema_naturaleza: "Naturaleza",
+
+  nueva: "🎲 Nueva sopa",
+  resolver: "👁 Mostrar solución",
+  agregar_palabra: "Agregar palabra",
+
+  opciones_titulo: "⚙ Opciones avanzadas",
+  faltantes_permitidas: "Palabras que pueden faltar:",
+  crecimiento_maximo: "Crecimiento máximo de la rejilla:",
+  letras_extra: "Letras de relleno:",
+  opcion_secreta: "formar una palabra secreta",
+  opcion_ninguna: "ninguna (permitir huecos)",
+  opcion_secreta_huecos: "formar una palabra secreta y permitir huecos",
+  opcion_aleatorias: "aleatorias",
+  palabra_secreta: "Palabra secreta:",
+  crear_sopa: "Crear sopa con estas palabras",
+
+  aviso_encontrada: "¡Encontraste «{palabra}»! Te faltan {n}.",
+  aviso_ultima: "¡Encontraste «{palabra}»!",
+  aviso_solucion: "Solución mostrada: las palabras en morado.",
+  aviso_huecos: "La sopa se creó, pero hay casillas vacías.",
+  aviso_nueva: "Nueva sopa lista.",
+  error_crear: "No se pudo crear la sopa con esas palabras. Prueba con menos palabras, palabras más cortas o un mayor crecimiento de la rejilla.",
+  error_sin_palabras: "Escribe al menos una palabra para crear la sopa.",
+  resultado_titulo: "¡SOPA RESUELTA!",
+  resultado_sub: "Encontraste las {n} palabras",
+  fila_tiempo: "Tiempo",
+  fila_palabras: "Palabras",
+  otra: "🎲 Jugar otra",
+  volver: "🏠 Volver al menú principal"
+};
