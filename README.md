@@ -1,10 +1,10 @@
-# 🍳 Juegos en español — la receta completa
+# Juegos en español
 
-Un solo programa, tres juegos y un menú principal. Todo lo que se ve en pantalla está en español.
+Aplicación web con tres juegos y un menú principal. Un servidor escrito en Rust sirve los juegos y todo lo que se ve en pantalla está en español.
 
-Piensa en este archivo como una receta de cocina: primero los **ingredientes** (lo que necesitas tener), después la **preparación** (los comandos, uno por uno, en orden), luego cómo **probar que quedó bien**, qué hacer **si se quema algo** y, al final, un recorrido por la **despensa** (las carpetas).
+Este README explica qué contiene el repositorio, cómo instalarlo, ejecutarlo y probarlo, y cómo está organizado el código.
 
-## Qué vas a servir
+## Contenido del proyecto
 
 Al abrir el programa aparece un menú con tres botones. Cada botón abre un juego, y cada juego tiene un botón para volver al menú.
 
@@ -14,11 +14,11 @@ Al abrir el programa aparece un menú con tres botones. Cada botón abre un jueg
 | **Abrir App 2** | Escenas gemelas | Comparas dos escenas y haces clic en las diferencias antes de que se acabe el tiempo. | `juegos/diferencias/` |
 | **Abrir App 3** | Sopa de letras | Arrastras el ratón (o el dedo) sobre las letras, en línea recta, para marcar las palabras de la lista. | `juegos/sopa-de-letras/` |
 
-## Ingredientes
+## Requisitos
 
-Antes de empezar necesitas tener esto en la computadora:
+Antes de instalar, comprueba que tienes lo siguiente:
 
-| Ingrediente | Para qué sirve | ¿Hay que instalarlo a mano? |
+| Requisito | Para qué sirve | ¿Hay que instalarlo a mano? |
 |---|---|---|
 | **Terminal** con `bash`/`sh` y `curl` | Ejecutar los scripts y comprobar que el servidor responde | `curl` viene en macOS y en casi todo Linux |
 | **Rust** (`cargo`) | Compilar el servidor y el motor de crucigramas | No: `instalar.sh` lo instala si falta |
@@ -26,15 +26,15 @@ Antes de empezar necesitas tener esto en la computadora:
 | **Google Chrome** (o Chromium) | Abrir los juegos y ejecutar las pruebas | Chrome sí; si no hay, `instalar.sh` baja un Chromium para las pruebas |
 | Conexión a internet | Solo durante la instalación (descarga Rust y paquetes) | — |
 
-**Dónde se ha probado:** macOS (Apple Silicon), incluida una instalación desde cero en una carpeta limpia y con un `HOME` vacío. Linux debería funcionar igual, pero **no se ha probado**. En Windows usa WSL; tampoco se ha probado.
+**Plataformas probadas:** macOS (Apple Silicon), incluida una instalación desde cero en una carpeta limpia y con un `HOME` vacío. Linux debería funcionar igual, pero **no se ha probado**. En Windows usa WSL; tampoco se ha probado.
 
 > Si solo quieres **jugar** y no correr las pruebas, no necesitas Python: usa `./instalar.sh --solo-juegos`.
 
-## Preparación
+## Instalación y uso
 
-Todos los comandos se escriben en la terminal, dentro de la carpeta del proyecto (la que contiene este `README.md`).
+Ejecuta todos los comandos en la terminal, desde la raíz del repositorio (la carpeta que contiene este `README.md`).
 
-### Paso 1 — Conseguir los ingredientes: `./instalar.sh`
+### Paso 1 — Instalar dependencias: `./instalar.sh`
 
 ```sh
 ./instalar.sh
@@ -58,7 +58,7 @@ Variante rápida, solo para jugar (sin Python ni pruebas):
 
 > Si Rust acaba de instalarse y tu terminal dice «cargo: command not found», abre una terminal nueva o ejecuta `. "$HOME/.cargo/env"`.
 
-### Paso 2 — Servir los platos: `./iniciar.sh`
+### Paso 2 — Iniciar el servidor: `./iniciar.sh`
 
 ```sh
 ./iniciar.sh
@@ -82,7 +82,7 @@ Opciones (variables de entorno que se ponen antes del comando):
 
 Si el puerto ya está ocupado, el script lo avisa y se detiene sin abrir nada.
 
-### Paso 3 — Comer: jugar
+### Paso 3 — Jugar
 
 Con el servidor en marcha, entra a `http://127.0.0.1:8080/` (o al puerto que hayas elegido). Verás el menú principal.
 
@@ -107,7 +107,7 @@ Con el servidor en marcha, entra a `http://127.0.0.1:8080/` (o al puerto que hay
 3. Cuando encuentras todas, aparece «¡SOPA RESUELTA!».
 4. Vuelve con «🏠 Volver al menú principal» o con el botón «🏠 Menú principal».
 
-## Probar que la receta salió bien
+## Pruebas
 
 Las pruebas abren Chrome de verdad, arrancan su propio servidor en un puerto libre y juegan: recorren el menú, una partida completa de cada juego y el regreso al menú, y comprueban `ñ`, tildes y `ü` con **caña, café y pingüino**. Además, cada prueba falla si aparece un error en la consola del navegador.
 
@@ -146,7 +146,7 @@ Si prefieres no usar `.venv`, funciona igual con tu Python (`python3 -m pip inst
 | Las pruebas no encuentran Chrome | Instala Google Chrome, o ejecuta `.venv/bin/python -m playwright install chromium`. |
 | La primera compilación parece colgada | No lo está: compilar en `release` con optimización tarda un par de minutos la primera vez. |
 
-## La despensa (estructura de carpetas)
+## Estructura de carpetas
 
 ```
 iniciar.sh         Levanta todo y abre el navegador
@@ -179,4 +179,3 @@ El servidor atiende `/` (redirige al menú), las carpetas `launcher/web`, `juego
 - Cambios de lógica hechos durante las pruebas, además de la traducción:
   - En Escenas gemelas, abrir el mapa desde la pausa y cerrarlo dejaba al jugador atrapado; ahora vuelve a la pausa (una línea en `juegos/diferencias/juego/src/main.js`).
   - Se eliminó código inalcanzable: la función `feasibleType` perdió un parámetro sin uso en `differences.js` y se quitó una rama muerta de `pintar()` en `crucigrama.js`.
-- El historial de git de los tres repositorios originales está respaldado fuera del proyecto.
